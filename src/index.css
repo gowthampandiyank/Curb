@@ -1,0 +1,558 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =====================================================================
+ * CURB 3-COLOR FLAT DESIGN SYSTEM
+ * ONLY 3 COLORS: Ink (#16161D), White (#FFFFFF), Lavender (#7C5CE0).
+ * Every neutral tint, border, and muted label derives from Ink or White
+ * at lower opacity. Zero gradients, glows, blur, hover lifts, or floats.
+ * ===================================================================== */
+
+@theme {
+  --color-canvas: var(--bg);
+  --color-card: var(--surface);
+  --color-elevated: var(--surface-subtle);
+  --color-hairline: var(--border);
+  --color-ink: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-lavender: #7c5ce0;
+}
+
+:root,
+[data-theme='light'] {
+  --ink: #16161d;
+  --white: #ffffff;
+  --lavender: #7c5ce0;
+  --lavender-40: rgba(124, 92, 224, 0.4);
+  --lavender-12: rgba(124, 92, 224, 0.12);
+
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-subtle: rgba(22, 22, 29, 0.04);
+  --surface-elevated: #ffffff;
+  --fg: #16161d;
+  --fg-muted: rgba(22, 22, 29, 0.65);
+  --fg-subtle: rgba(22, 22, 29, 0.46);
+  --border: rgba(22, 22, 29, 0.12);
+  --border-strong: rgba(22, 22, 29, 0.3);
+  --inverse-bg: #16161d;
+  --inverse-fg: #ffffff;
+  --scrollbar-thumb: rgba(22, 22, 29, 0.2);
+
+  /* Compat aliases mapped strictly to the 3 colors */
+  --bg-canvas: var(--bg);
+  --bg-card: var(--surface);
+  --bg-elevated: var(--surface-subtle);
+  --border-subtle: var(--border);
+  --text-primary: var(--fg);
+  --text-secondary: var(--fg-muted);
+  --pill-active-bg: #7c5ce0;
+  --pill-active-text: #ffffff;
+  --accent-lavender: #7c5ce0;
+  --accent-yellow: #7c5ce0;
+  --accent-mint: #7c5ce0;
+  --accent-sky: #7c5ce0;
+  color-scheme: light;
+}
+
+.dark,
+[data-theme='dark'] {
+  --ink: #16161d;
+  --white: #ffffff;
+  --lavender: #7c5ce0;
+  --lavender-40: rgba(124, 92, 224, 0.4);
+  --lavender-12: rgba(124, 92, 224, 0.16);
+
+  --bg: #16161d;
+  --surface: #16161d;
+  --surface-subtle: rgba(255, 255, 255, 0.06);
+  --surface-elevated: #16161d;
+  --fg: #ffffff;
+  --fg-muted: rgba(255, 255, 255, 0.68);
+  --fg-subtle: rgba(255, 255, 255, 0.48);
+  --border: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.34);
+  --inverse-bg: #ffffff;
+  --inverse-fg: #16161d;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.22);
+
+  --bg-canvas: var(--bg);
+  --bg-card: var(--surface);
+  --bg-elevated: var(--surface-subtle);
+  --border-subtle: var(--border);
+  --text-primary: var(--fg);
+  --text-secondary: var(--fg-muted);
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 6px;
+  }
+
+  /* Strict 2px lavender keyboard focus ring everywhere */
+  *:focus-visible {
+    outline: 2px solid #7c5ce0;
+    outline-offset: 2px;
+  }
+
+  /* Lucide icons consistently 1.75 stroke */
+  svg.lucide {
+    stroke-width: 1.75;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Flat cards: 12px radius, 1px hairline border, zero shadows/glows/blur */
+.bento-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.elevated-panel {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+/* Square-cornered buttons (6px radius, >=44px tall, 1px border, zero hover change) */
+.curb-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 6px;
+  border: 1px solid #7c5ce0;
+  background-color: #7c5ce0;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.curb-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background-color: transparent;
+  color: var(--fg);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.curb-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--fg);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.curb-btn-destructive {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--inverse-bg);
+  background-color: var(--inverse-bg);
+  color: var(--inverse-fg);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.curb-input {
+  min-height: 44px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--fg);
+}
+
+/* Eye-toggle privacy blur (explicitly preserved per spec) */
+.curb-discreet .money-value,
+.curb-tab-blurred .money-value {
+  filter: blur(8px);
+  user-select: none;
+}
+
+.money-value {
+  transition: filter 140ms ease;
+}
+
+.font-display-condensed {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: -0.03em;
+}
+
+/* Flat grid background replaced with clean solid canvas */
+.curb-grid-bg {
+  background-color: var(--bg);
+}
+
+/* Neutralize ALL legacy glow, lift, float, pulse, breathing, and shake effects */
+.curb-lift,
+.curb-card-interactive,
+.curb-glow-mint,
+.curb-glow-lavender,
+.curb-float,
+.curb-float-slow,
+.curb-float-reverse,
+.curb-glow-breathe,
+.curb-shake-error,
+.curb-shake-once,
+.curb-orbit-spin,
+.curb-pulse-dot,
+.curb-ring-pulse,
+.curb-fade-up {
+  animation: none !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.striped-bar {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.curb-skeleton {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+/* Only 150-200ms fades allowed for modals, toasts, and skeleton loaders */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes curbFadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes curbSkeletonFade {
+    0%,
+    100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 0.9;
+    }
+  }
+
+  .curb-modal-enter {
+    animation: curbFadeIn 180ms ease both;
+  }
+
+  .curb-toast-enter {
+    animation: curbFadeIn 180ms ease both;
+  }
+
+  .curb-skeleton {
+    animation: curbSkeletonFade 1.2s ease-in-out infinite;
+  }
+}
+
+/* Enforce flat 3-color overrides for any legacy hardcoded dark utility classes
+   so existing feature tabs (Accounts, Loans, Bills, Expenses, Advisor, Reminders,
+   WealthTools, AuditLog, Modals) instantly adopt Light & Dark mode identically
+   without deleting a single feature or breaking any logic. */
+
+/* Backgrounds */
+[data-curb-flat] .bg-\[\#050507\],
+[data-curb-flat] .bg-\[\#050507\]\/95,
+[data-curb-flat] .bg-\[\#050507\]\/92,
+[data-curb-flat] .bg-\[\#050507\]\/90,
+[data-curb-flat] .bg-\[\#09090B\],
+[data-curb-flat] .bg-\[\#0A0A0D\],
+[data-curb-flat] .bg-\[\#0B0B0F\],
+[data-curb-flat] .bg-\[\#0F0F12\],
+[data-curb-flat] .bg-\[\#0F0F12\]\/95,
+[data-curb-flat] .bg-\[\#0F0F12\]\/92,
+[data-curb-flat] .bg-\[\#0F0F12\]\/80,
+[data-curb-flat] .bg-\[\#141416\],
+[data-curb-flat] .bg-\[\#141418\],
+[data-curb-flat] .bg-\[\#16161B\],
+[data-curb-flat] .bg-\[\#1A1A20\],
+[data-curb-flat] .bg-\[\#1A1A20\]\/95,
+[data-curb-flat] .bg-\[\#1A1A20\]\/70,
+[data-curb-flat] .bg-\[\#1A1A20\]\/50,
+[data-curb-flat] .bg-zinc-900,
+[data-curb-flat] .bg-zinc-950,
+[data-curb-flat] .bg-zinc-900\/80 {
+  background-color: var(--surface) !important;
+  backdrop-filter: none !important;
+  background-image: none !important;
+}
+
+/* Subtle tinted neutral panels (mapped to low-opacity Ink/White) */
+[data-curb-flat] .bg-\[\#1A1A20\],
+[data-curb-flat] .bg-\[\#141418\],
+[data-curb-flat] .bg-\[\#16161B\],
+[data-curb-flat] .bg-\[\#1A1626\],
+[data-curb-flat] .bg-\[\#101815\],
+[data-curb-flat] .bg-\[\#181611\],
+[data-curb-flat] .bg-zinc-800 {
+  background-color: var(--surface-subtle) !important;
+}
+
+/* Replace legacy colored accent backgrounds with strict Lavender or subtle neutral */
+[data-curb-flat] .bg-\[\#C4A5F5\],
+[data-curb-flat] .bg-\[\#C4B5FD\] {
+  background-color: #7c5ce0 !important;
+  color: #ffffff !important;
+}
+
+[data-curb-flat] .bg-\[\#5EE3A1\],
+[data-curb-flat] .bg-\[\#F7D469\],
+[data-curb-flat] .bg-\[\#63C5F2\],
+[data-curb-flat] .bg-\[\#6EE7B7\],
+[data-curb-flat] .bg-\[\#FDE047\],
+[data-curb-flat] .bg-\[\#7DD3FC\],
+[data-curb-flat] .bg-emerald-500,
+[data-curb-flat] .bg-amber-400,
+[data-curb-flat] .bg-sky-400 {
+  background-color: #7c5ce0 !important;
+  color: #ffffff !important;
+}
+
+[data-curb-flat] .bg-\[\#FB7185\],
+[data-curb-flat] .bg-red-500,
+[data-curb-flat] .bg-rose-500 {
+  background-color: var(--inverse-bg) !important;
+  color: var(--inverse-fg) !important;
+}
+
+/* Soft tinted status/accent chips -> flat monochrome/lavender */
+[data-curb-flat] [class*='bg-[#5EE3A1]/'],
+[data-curb-flat] [class*='bg-[#F7D469]/'],
+[data-curb-flat] [class*='bg-[#63C5F2]/'],
+[data-curb-flat] [class*='bg-[#C4A5F5]/'],
+[data-curb-flat] [class*='bg-[#C4B5FD]/'],
+[data-curb-flat] [class*='bg-[#FB7185]/'],
+[data-curb-flat] [class*='bg-emerald-500/'],
+[data-curb-flat] [class*='bg-amber-500/'],
+[data-curb-flat] [class*='bg-red-500/'],
+[data-curb-flat] [class*='bg-rose-500/'],
+[data-curb-flat] [class*='bg-sky-500/'] {
+  background-color: var(--surface-subtle) !important;
+}
+
+/* Borders */
+[data-curb-flat] .border-\[\#24242C\],
+[data-curb-flat] .border-\[\#232329\],
+[data-curb-flat] .border-\[\#1F1F27\],
+[data-curb-flat] .border-\[\#2A2A34\],
+[data-curb-flat] .border-\[\#2C2F3A\],
+[data-curb-flat] .border-zinc-800,
+[data-curb-flat] .border-zinc-700,
+[data-curb-flat] [class*='border-[#5EE3A1]'],
+[data-curb-flat] [class*='border-[#F7D469]'],
+[data-curb-flat] [class*='border-[#63C5F2]'],
+[data-curb-flat] [class*='border-[#FB7185]'],
+[data-curb-flat] [class*='border-emerald-'],
+[data-curb-flat] [class*='border-amber-'],
+[data-curb-flat] [class*='border-red-'],
+[data-curb-flat] [class*='border-rose-'],
+[data-curb-flat] [class*='border-sky-'] {
+  border-color: var(--border) !important;
+}
+
+[data-curb-flat] [class*='border-[#C4A5F5]'],
+[data-curb-flat] [class*='border-[#C4B5FD]'] {
+  border-color: rgba(124, 92, 224, 0.45) !important;
+}
+
+/* Typography colors */
+[data-curb-flat] .text-\[\#F5F5F7\],
+[data-curb-flat] .text-zinc-100,
+[data-curb-flat] .text-zinc-200,
+[data-curb-flat] .text-white {
+  color: var(--fg) !important;
+}
+
+[data-curb-flat] .bg-\[\#7C5CE0\],
+[data-curb-flat] .bg-\[\#7C5CE0\] * {
+  color: #ffffff !important;
+}
+
+[data-curb-flat] .text-\[\#9A9AA6\],
+[data-curb-flat] .text-\[\#D4D4DC\],
+[data-curb-flat] .text-\[\#D4D4D8\],
+[data-curb-flat] .text-zinc-300,
+[data-curb-flat] .text-zinc-400,
+[data-curb-flat] .text-zinc-500 {
+  color: var(--fg-muted) !important;
+}
+
+[data-curb-flat] .text-\[\#C4A5F5\],
+[data-curb-flat] .text-\[\#C4B5FD\],
+[data-curb-flat] .text-\[\#5EE3A1\],
+[data-curb-flat] .text-\[\#F7D469\],
+[data-curb-flat] .text-\[\#63C5F2\],
+[data-curb-flat] .text-\[\#6EE7B7\],
+[data-curb-flat] .text-\[\#FDE047\],
+[data-curb-flat] .text-\[\#7DD3FC\],
+[data-curb-flat] .text-emerald-300,
+[data-curb-flat] .text-emerald-400,
+[data-curb-flat] .text-amber-300,
+[data-curb-flat] .text-amber-400,
+[data-curb-flat] .text-sky-300,
+[data-curb-flat] .text-sky-400 {
+  color: #7c5ce0 !important;
+}
+
+[data-curb-flat] .text-\[\#FB7185\],
+[data-curb-flat] .text-red-300,
+[data-curb-flat] .text-red-400,
+[data-curb-flat] .text-rose-300,
+[data-curb-flat] .text-rose-400 {
+  color: var(--fg) !important;
+}
+
+/* Remove text-white only on buttons/chips we explicitly keep white on lavender */
+[data-curb-flat] button.bg-white,
+[data-curb-flat] a.bg-white,
+[data-curb-flat] .bg-white.text-\[\#09090B\] {
+  background-color: #7c5ce0 !important;
+  color: #ffffff !important;
+  border: 1px solid #7c5ce0 !important;
+}
+
+/* Strip dark text inside recolored solid lavender action buttons */
+[data-curb-flat] .bg-\[\#C4A5F5\].text-\[\#09090B\],
+[data-curb-flat] .bg-\[\#5EE3A1\].text-\[\#09090B\],
+[data-curb-flat] .bg-\[\#F7D469\].text-\[\#09090B\],
+[data-curb-flat] .bg-\[\#63C5F2\].text-\[\#09090B\] {
+  color: #ffffff !important;
+}
+
+/* Preserve inverse text on solid Ink/White destructive & overdue badges */
+[data-curb-flat] .curb-badge-overdue {
+  background-color: var(--inverse-bg) !important;
+  color: var(--inverse-fg) !important;
+  border-color: var(--inverse-bg) !important;
+}
+[data-curb-flat] .curb-badge-overdue * {
+  color: var(--inverse-fg) !important;
+}
+
+[data-curb-flat] .curb-badge-due {
+  background-color: #7c5ce0 !important;
+  color: #ffffff !important;
+  border-color: #7c5ce0 !important;
+}
+[data-curb-flat] .curb-badge-due * {
+  color: #ffffff !important;
+}
+
+[data-curb-flat] .curb-badge-paid {
+  background-color: transparent !important;
+  color: var(--fg) !important;
+  border-color: var(--border-strong) !important;
+}
+[data-curb-flat] .curb-badge-paid * {
+  color: var(--fg) !important;
+}
+
+/* Flat shape system: 12px cards, 6px buttons & inputs */
+[data-curb-flat] .rounded-3xl,
+[data-curb-flat] .rounded-\[24px\],
+[data-curb-flat] .rounded-\[22px\],
+[data-curb-flat] .rounded-\[28px\],
+[data-curb-flat] .rounded-2xl {
+  border-radius: 12px !important;
+}
+
+[data-curb-flat] button:not(.curb-round-keep),
+[data-curb-flat] input,
+[data-curb-flat] select,
+[data-curb-flat] textarea {
+  border-radius: 6px !important;
+}
+
+[data-curb-flat] button:not(.curb-compact-btn) {
+  min-height: 44px;
+}
+
+/* Strip shadows, drop-shadows, blurs, and hover transitions globally inside flat shell */
+[data-curb-flat] [class*='shadow-'] {
+  box-shadow: none !important;
+}
+
+[data-curb-flat] [class*='backdrop-blur'] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-curb-flat] [class*='bg-gradient-'] {
+  background-image: none !important;
+}
+
+[data-curb-flat] button:hover,
+[data-curb-flat] a:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Modals backdrop */
+[data-curb-flat] .bg-black\/75,
+[data-curb-flat] .bg-black\/80,
+[data-curb-flat] .bg-black\/70 {
+  background-color: rgba(22, 22, 29, 0.72) !important;
+}
+
+/* Native date/time inputs follow active theme */
+[data-curb-flat] input[type='date'],
+[data-curb-flat] input[type='time'] {
+  color-scheme: light;
+}
+.dark [data-curb-flat] input[type='date'],
+.dark [data-curb-flat] input[type='time'] {
+  color-scheme: dark;
+}

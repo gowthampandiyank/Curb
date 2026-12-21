@@ -1,0 +1,6 @@
+{
+  "name": "FinFlow",
+  "description": "Dark-mode personal financial management and expense tracking bento dashboard with Google Sign-in, Firestore cloud sync, and offline PWA support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
