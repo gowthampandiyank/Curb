@@ -123,7 +123,7 @@ export const CurbRemindersTab: React.FC<CurbRemindersTabProps> = ({ onNavigate }
       'Notification' in window &&
       Notification.permission === 'granted'
     ) {
-      new Notification('Curb Payment Alert', { body: summary, icon: '/pwa-192x192.png' });
+      new Notification('Curb Payment Alert', { body: summary, icon: `${import.meta.env.BASE_URL}pwa-192x192.png` });
     }
     showToast(`Alert preview: ${summary}`);
   };
