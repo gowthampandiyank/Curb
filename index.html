@@ -43,6 +43,110 @@
         }
       })();
     </script>
+    <script>
+      (function () {
+        window.__curbMounted = false;
+        var shown = false;
+
+        function clearAndReload() {
+          try {
+            if (window.caches && caches.keys) {
+              caches.keys().then(function (keys) {
+                return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+              }).catch(function () {});
+            }
+            if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+              navigator.serviceWorker.getRegistrations().then(function (regs) {
+                return Promise.all(regs.map(function (r) { return r.unregister(); }));
+              }).finally(function () {
+                window.location.reload();
+              });
+              return;
+            }
+          } catch (e) {}
+          window.location.reload();
+        }
+
+        function showBootError(reason) {
+          if (shown || window.__curbMounted) return;
+          shown = true;
+          var root = document.getElementById('root');
+          if (!root) return;
+          var isDark = document.documentElement.classList.contains('dark');
+          var bg = isDark ? '#16161D' : '#FFFFFF';
+          var fg = isDark ? '#FFFFFF' : '#16161D';
+          var muted = isDark ? 'rgba(255,255,255,0.68)' : 'rgba(22,22,29,0.65)';
+          var border = isDark ? 'rgba(255,255,255,0.14)' : 'rgba(22,22,29,0.12)';
+          var borderStrong = isDark ? 'rgba(255,255,255,0.34)' : 'rgba(22,22,29,0.3)';
+
+          root.innerHTML = '';
+          var wrap = document.createElement('div');
+          wrap.setAttribute('role', 'alert');
+          wrap.style.cssText = 'min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:' + bg + ';color:' + fg + ';font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;';
+
+          var card = document.createElement('div');
+          card.style.cssText = 'width:100%;max-width:440px;border:1px solid ' + border + ';border-radius:12px;padding:28px;background:' + bg + ';text-align:center;';
+
+          var title = document.createElement('h1');
+          title.textContent = 'Curb could not finish loading';
+          title.style.cssText = 'margin:0;font-size:18px;font-weight:700;color:' + fg + ';';
+
+          var desc = document.createElement('p');
+          desc.textContent = reason || 'A script or cached asset failed to load. Reloading or clearing the app cache usually resolves this.';
+          desc.style.cssText = 'margin:10px 0 0;font-size:13px;line-height:1.5;color:' + muted + ';word-break:break-word;';
+
+          var actions = document.createElement('div');
+          actions.style.cssText = 'margin-top:20px;display:flex;flex-direction:column;gap:8px;';
+
+          var reloadBtn = document.createElement('button');
+          reloadBtn.type = 'button';
+          reloadBtn.textContent = 'Reload Curb';
+          reloadBtn.style.cssText = 'min-height:44px;border-radius:6px;border:1px solid #7C5CE0;background:#7C5CE0;color:#FFFFFF;font-size:14px;font-weight:600;cursor:pointer;';
+          reloadBtn.onclick = function () { window.location.reload(); };
+
+          var resetBtn = document.createElement('button');
+          resetBtn.type = 'button';
+          resetBtn.textContent = 'Clear Cache & Reload';
+          resetBtn.style.cssText = 'min-height:44px;border-radius:6px;border:1px solid ' + borderStrong + ';background:transparent;color:' + fg + ';font-size:14px;font-weight:500;cursor:pointer;';
+          resetBtn.onclick = clearAndReload;
+
+          actions.appendChild(reloadBtn);
+          actions.appendChild(resetBtn);
+          card.appendChild(title);
+          card.appendChild(desc);
+          card.appendChild(actions);
+          wrap.appendChild(card);
+          root.appendChild(wrap);
+        }
+
+        window.addEventListener('error', function (e) {
+          if (window.__curbMounted) return;
+          var target = e && e.target;
+          if (target && target.tagName === 'SCRIPT' && target.src) {
+            showBootError('Failed to load application script: ' + target.src);
+            return;
+          }
+          if (e && e.message) {
+            showBootError(e.message);
+          }
+        }, true);
+
+        window.addEventListener('unhandledrejection', function (e) {
+          if (window.__curbMounted) return;
+          var msg = e && e.reason && (e.reason.message || String(e.reason));
+          if (msg) showBootError(msg);
+        });
+
+        window.setTimeout(function () {
+          if (!window.__curbMounted) {
+            var root = document.getElementById('root');
+            if (!root || !root.children.length) {
+              showBootError('The app took too long to start. Try clearing cached data and reloading.');
+            }
+          }
+        }, 8000);
+      })();
+    </script>
   </head>
   <body class="antialiased">
     <div id="root"></div>

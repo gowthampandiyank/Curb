@@ -95,21 +95,37 @@ interface SecurityContextValue {
 
 const SecurityContext = createContext<SecurityContextValue | null>(null);
 
+function safeUuid(): string {
+  try {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+      return crypto.randomUUID();
+    }
+    if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+      const bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+      return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+    }
+  } catch {
+    // fallback below
+  }
+  return `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 12)}`;
+}
+
 function getOrCreateDeviceId(): string {
   try {
     const existing = localStorage.getItem(DEVICE_ID_KEY);
     if (existing && existing.length >= 8) return existing;
-    const id = `dev_${crypto.randomUUID()}`;
+    const id = `dev_${safeUuid()}`;
     localStorage.setItem(DEVICE_ID_KEY, id);
     return id;
   } catch {
-    return `dev_${Math.random().toString(36).slice(2, 12)}`;
+    return `dev_${safeUuid()}`;
   }
 }
 
 export const SecurityProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const deviceIdRef = useRef<string>(getOrCreateDeviceId());
-  const browserSessionIdRef = useRef<string>(`tab_${crypto.randomUUID()}`);
+  const browserSessionIdRef = useRef<string>(`tab_${safeUuid()}`);
   // Session token held ONLY in JS memory (never written to localStorage/sessionStorage)
   const sessionTokenRef = useRef<string | null>(null);
   const pendingActionRef = useRef<(() => void) | null>(null);

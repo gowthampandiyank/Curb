@@ -7,14 +7,19 @@ import { CurbShieldMark } from './CurbMotionPrimitives';
  */
 export const CurbSplashLoader: React.FC<{ ready: boolean }> = ({ ready }) => {
   const [minElapsed, setMinElapsed] = useState(false);
+  const [forceDone, setForceDone] = useState(false);
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
     const t = window.setTimeout(() => setMinElapsed(true), 280);
-    return () => window.clearTimeout(t);
+    const safety = window.setTimeout(() => setForceDone(true), 2500);
+    return () => {
+      window.clearTimeout(t);
+      window.clearTimeout(safety);
+    };
   }, []);
 
-  const done = ready && minElapsed;
+  const done = forceDone || (ready && minElapsed);
 
   useEffect(() => {
     if (!done) return;
